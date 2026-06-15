@@ -1,4 +1,4 @@
-import { BlockRelationship } from "./BlockRelationship";
+import type { BlockRelationship } from "./BlockRelationship";
 
 export interface TreeBlock {
   readonly id: string;
