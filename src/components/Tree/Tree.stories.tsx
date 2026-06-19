@@ -479,3 +479,46 @@ export const CustomSpacing: Story = {
     height: 800,
   },
 };
+
+export const HiddenEdges: Story = {
+  args: {
+    nodes: [
+      {
+        id: '1',
+        type: 'treeNode',
+        data: {
+          id: '1',
+          text: 'Root',
+          style: 'complete' as const,
+          },
+      },
+      {
+        id: '2',
+        type: 'treeNode',
+        data: {
+          id: '2',
+          text: 'Child 1',
+          style: 'inProgress' as const,
+          },
+      },
+      {
+        id: '3',
+        type: 'treeNode',
+        data: {
+          id: '3',
+          text: 'Child 2',
+          style: 'normal' as const,
+          },
+      },
+    ],
+    edges: [
+      { id: 'e1-2', source: '1', target: '2' },
+      { id: 'e1-3', source: '1', target: '3' },
+    ] as Edge[],
+    // Edges still drive auto-layout, but are not rendered.
+    showEdges: false,
+    direction: 'ttb',
+    width: 800,
+    height: 600,
+  },
+};

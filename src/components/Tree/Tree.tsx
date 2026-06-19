@@ -36,6 +36,12 @@ export interface TreeProps extends Partial<Omit<ReactFlowProps, 'nodes' | 'edges
    */
   showControls?: boolean;
   /**
+   * Whether to render the edges between nodes.
+   * When false, edges are hidden while still being used for auto-layout.
+   * @default true
+   */
+  showEdges?: boolean;
+  /**
    * Whether to fit the view to show all nodes on mount
    * @default true
    */
@@ -81,6 +87,7 @@ export function Tree({
   height = '600px',
   showBackground = true,
   showControls = true,
+  showEdges = true,
   fitView = true,
   nodeTypes: customNodeTypes,
   layoutOptions,
@@ -115,7 +122,7 @@ export function Tree({
     <div style={containerStyle}>
       <ReactFlow
         nodes={processedNodes}
-        edges={edges}
+        edges={showEdges ? edges : []}
         nodeTypes={nodeTypes}
         fitView={fitView}
         {...reactFlowProps}
